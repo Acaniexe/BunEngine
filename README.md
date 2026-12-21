@@ -50,7 +50,7 @@ The project is heavily inspired by Unreal Engine's architecture and development 
 | Component    | Technology            |
 | ------------ | --------------------- |
 | Engine       | C++                   |
-| Build System | C# / .NET 8           |
+| Build System | C# / .NET 10          |
 | Graphics API | Vulkan                |
 | Platforms    | Windows, Linux, macOS |
 

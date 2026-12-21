@@ -20,6 +20,9 @@ namespace Bun::RHI
         void AddDescriptorLayout(VkDescriptorSetLayout layout) { m_DescriptorLayouts.push_back(layout); }
         void SetExtent(VkExtent2D);
         void SetPushConstantSize(u32 size) { m_PushConstantSize = size; }
+        void SetBlending(bool enabled) { m_Blend = enabled; }
+        void SetDepthWrite(bool enabled) { m_DepthWrite = enabled; }
+        void SetCullBack(bool enabled) { m_CullBack = enabled; }
 
         void Build();
         void Bind(VkCommandBuffer);
@@ -36,5 +39,9 @@ namespace Bun::RHI
         VkExtent2D m_Extent{};
         bool m_UseVertexInput = false;
         u32 m_PushConstantSize = 0;
+
+        bool m_Blend = false;
+        bool m_DepthWrite = true;
+        bool m_CullBack = false;
     };
 }

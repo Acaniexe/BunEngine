@@ -30,6 +30,8 @@ namespace Bun::Renderer
             Math::Mat4 view;
             Math::Mat4 projection;
             Math::Vec4 lightPos;
+            Math::Mat4 invViewProj;
+            Math::Vec4 cameraPos;
         };
         void SetCamera(const Math::Mat4& view, const Math::Mat4& projection);
 
@@ -46,10 +48,11 @@ namespace Bun::Renderer
         Scope<Texture> CreateTexture(const Assets::ImageData& image);
         Scope<Mesh> CreateMesh(const Assets::MeshData& data);
         void DrawMesh(const Mesh& mesh, const Math::Mat4& model, const Math::Vec3& color, const Texture* texture = nullptr);
+        void DrawGrid();
 
     private:
         Window* m_Window = nullptr;
-        
+
         RHI::VulkanContext m_Context;
         RHI::VulkanSwapchain m_Swapchain;
         RHI::VulkanRenderPass m_RenderPass;
@@ -81,5 +84,7 @@ namespace Bun::Renderer
         void DestroyFrameBuffers();
         void DrawCube(const PushData& push);
         void BindMeshState(const PushData& push, const Texture* texture = nullptr);
+
+        RHI::VulkanPipeline m_GridPipeline;
     };
 }

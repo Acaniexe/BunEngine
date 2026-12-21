@@ -17,7 +17,7 @@ protected:
 
     void OnInit() override
     {
-        const std::filesystem::path modelDir = "Sandbox/Content/Models";
+        const std::filesystem::path modelDir = "Content/Models";
         Assets::ImportedScene scene;
         if (Assets::ObjLoader::Load((modelDir / "PlayArea.obj").string(), scene))
         {
@@ -45,13 +45,13 @@ protected:
                     texture = m_MaterialTextures[m.materialIndex].get();
                     if (texture) color = Math::Vec3(1.0f);
                 }
-            
+
                 m_Meshes.push_back({ GetRenderer().CreateMesh(m.data), color, texture });
             }
             std::printf("Imported %zu meshes, %zu materials\n", scene.meshes.size(), scene.materials.size());
 
             for (auto& mat : scene.materials)
-                std::printf("Material %s: colour %.2f %.2f %.2f, texture '%s'\n", 
+                std::printf("Material %s: colour %.2f %.2f %.2f, texture '%s'\n",
                     mat.name.c_str(), mat.baseColor.x, mat.baseColor.y, mat.baseColor.z, mat.diffuseTexture.c_str());
 
             for (auto& m : scene.meshes)
@@ -78,8 +78,8 @@ protected:
     {
         m_Time += dt;
         const f32 radius = 2.0f;
-        const f32 height = 1.5f;
-        const f32 angularSpeed = 1.0f;
+        const f32 height = 3.0f;
+        const f32 angularSpeed = 0.75f;
         const f32 angle = m_Time * angularSpeed;
 
         GetRenderer().SetLightPosition({radius * Math::Cos(angle), height, radius * Math::Sin(angle)});
@@ -119,7 +119,9 @@ protected:
         if (m_Meshes.empty()) GetRenderer().DrawTestCube(model);
         for (auto& m : m_Meshes) GetRenderer().DrawMesh(*m.mesh, model, m.color, m.texture);
         GetRenderer().DrawLightMarker();
-        DrawAxisGizmo();
+        //GetRenderer().DrawDebugBox(Math::Vec3(0.f, 25.f, 0.f), Math::Vec3(0.02f, 50.f, 0.02f), Math::Vec3(0.2f, 1.0f, 0.2f));
+        GetRenderer().DrawGrid();
+        //DrawAxisGizmo();
     }
 
     void DrawAxisGizmo()

@@ -5,8 +5,8 @@ export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 MODE=${1:-setup}
 
 if ! command -v dotnet >/dev/null 2>&1; then
-    echo "[Bun] .NET 8 SDK not found."
-    echo "        Install it from https://dotnet.microsoft.com/download/dotnet/8.0"
+    echo "[Bun] .NET 10 SDK not found."
+    echo "        Install it from https://dotnet.microsoft.com/download/dotnet/10.0"
     exit 1
 fi
 

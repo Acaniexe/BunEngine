@@ -7,7 +7,7 @@ This repository uses a custom build tool located in `Build/` and a Windows wrapp
 Before building, ensure the following are installed:
 
 * Windows, Linux, or macOS
-* .NET 8 SDK
+* .NET 10 SDK
 * A supported C++ toolchain:
 
   * Windows: Visual Studio C++ toolset

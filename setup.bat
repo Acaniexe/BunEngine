@@ -6,8 +6,8 @@ if "%MODE%"=="" set MODE=setup
 
 where dotnet >nul 2>nul
 if errorlevel 1 (
-    echo [Bun]  .NET 8 SDK not found.
-    echo          Install it from https://dotnet.microsoft.com/download/dotnet/8.0
+    echo [Bun]  .NET 10 SDK not found.
+    echo          Install it from https://dotnet.microsoft.com/download/dotnet/10.0
     exit /b 1
 )
 

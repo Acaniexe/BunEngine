@@ -30,7 +30,7 @@ void main()
 
     float ndl = max(dot(n, l), 0.0);
     float attenuation = 1.0 / (1.0 + 0.35 * dist * dist);
-    float intensity = 3.0;
+    float intensity = 1.5;
 
     vec3 albedo = push.baseColor.xyz * texture(baseTexture, fragUV).rgb;
     vec3 ambient = albedo * mix(vec3(0.06, 0.06, 0.08), vec3(0.18, 0.18, 0.22), n.y * 0.5 + 0.5);

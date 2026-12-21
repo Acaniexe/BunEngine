@@ -113,6 +113,16 @@ namespace Bun::Renderer
         m_MeshPipeline.SetPushConstantSize(sizeof(PushData));
         m_MeshPipeline.Build();
 
+        m_GridPipeline.Init(m_Context);
+        m_GridPipeline.SetShaders(*m_Shaders["grid"].vert, *m_Shaders["grid"].frag);
+        m_GridPipeline.SetRenderPass(m_RenderPass);
+        m_GridPipeline.SetExtent(m_Swapchain.GetExtent());
+        m_GridPipeline.AddDescriptorLayout(m_CameraDescriptor.GetLayout());
+        m_GridPipeline.SetBlending(true);
+        m_GridPipeline.SetDepthWrite(false);
+        m_GridPipeline.SetCullBack(false);
+        m_GridPipeline.Build();
+
         const RHI::Vertex vertices[] = {
             // +Z (front)
             {{-0.5f, -0.5f, 0.5f}, {0, 0, 1}, {0, 0}},
@@ -173,6 +183,7 @@ namespace Bun::Renderer
         m_CubeIndexBuffer.Shutdown();
         m_CubeVertexBuffer.Shutdown();
         m_MeshPipeline.Shutdown();
+        m_GridPipeline.Shutdown();
         m_CameraDescriptor.Shutdown();
         m_CameraBuffer.Shutdown();
 
@@ -399,7 +410,9 @@ namespace Bun::Renderer
 
     void Renderer::SetCamera(const Math::Mat4 &view, const Math::Mat4 &projection)
     {
-        CameraData data{view, projection, m_LightPos};
+        Math::Mat4 invVP = (projection * view).Inversed();
+        Math::Vec4 camPos = view.Inversed().col[3];
+        CameraData data{view, projection, m_LightPos, invVP, camPos};
         m_CameraBuffer.WriteData(&data, sizeof(data));
     }
 
@@ -419,5 +432,16 @@ namespace Bun::Renderer
         auto tex = MakeScope<Texture>();
         tex->Init(m_Context, m_Sampler, image);
         return tex;
+    }
+
+    void Renderer::DrawGrid()
+    {
+        VkCommandBuffer cmd = m_CommandBuffer.GetCommandBuffer();
+        m_GridPipeline.Bind(cmd);
+
+        VkDescriptorSet set = m_CameraDescriptor.GetSet();
+        vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, m_GridPipeline.GetLayout(), 0, 1, &set, 0, nullptr);
+
+        vkCmdDraw(cmd, 3, 1, 0, 0);
     }
 }

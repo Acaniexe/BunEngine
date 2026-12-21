@@ -7,12 +7,12 @@ namespace Bun::RHI
 
     VulkanPipeline::VulkanPipeline() = default;
 
-    void VulkanPipeline::Init(VulkanContext& context) 
+    void VulkanPipeline::Init(VulkanContext& context)
     {
         m_Context = &context;
     }
 
-    void VulkanPipeline::Shutdown() 
+    void VulkanPipeline::Shutdown()
     {
         vkDestroyPipeline(m_Context->GetDevice(), m_Pipeline, nullptr);
         vkDestroyPipelineLayout(m_Context->GetDevice(), m_PipelineLayout, nullptr);
@@ -25,7 +25,7 @@ namespace Bun::RHI
         m_ShaderStages[1] = frag.GetStageInfo();
     }
 
-    void VulkanPipeline::SetRenderPass(VulkanRenderPass& renderPass) 
+    void VulkanPipeline::SetRenderPass(VulkanRenderPass& renderPass)
     {
         m_RenderPass = renderPass.GetRenderPass();
     }
@@ -55,7 +55,7 @@ namespace Bun::RHI
             vertexInput.vertexAttributeDescriptionCount = (u32)attributes.size();
             vertexInput.pVertexAttributeDescriptions = attributes.data();
         }
-        
+
         std::array<VkDynamicState, 2> dynamicStates = {
             VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR
         };
@@ -91,8 +91,7 @@ namespace Bun::RHI
         VkPipelineRasterizationStateCreateInfo rasterizer{};
         rasterizer.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
         rasterizer.polygonMode = VK_POLYGON_MODE_FILL;
-        rasterizer.cullMode = VK_CULL_MODE_BACK_BIT;
-        //rasterizer.cullMode = VK_CULL_MODE_NONE;
+        rasterizer.cullMode = m_CullBack ? VK_CULL_MODE_BACK_BIT : VK_CULL_MODE_NONE;
         rasterizer.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;
         rasterizer.lineWidth = 1.0f;
 
@@ -103,16 +102,22 @@ namespace Bun::RHI
         VkPipelineDepthStencilStateCreateInfo depthStencil{};
         depthStencil.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
         depthStencil.depthTestEnable = VK_TRUE;
-        depthStencil.depthWriteEnable = VK_TRUE;
+        depthStencil.depthWriteEnable = m_DepthWrite ? VK_TRUE : VK_FALSE;
         depthStencil.depthCompareOp = VK_COMPARE_OP_LESS;
 
         VkPipelineColorBlendAttachmentState colorBlendAttachment{};
-        colorBlendAttachment.colorWriteMask = 
+        colorBlendAttachment.colorWriteMask =
             VK_COLOR_COMPONENT_R_BIT |
             VK_COLOR_COMPONENT_G_BIT |
             VK_COLOR_COMPONENT_B_BIT |
             VK_COLOR_COMPONENT_A_BIT;
-        colorBlendAttachment.blendEnable = VK_FALSE;
+        colorBlendAttachment.blendEnable = m_Blend ? VK_TRUE : VK_FALSE;
+        colorBlendAttachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
+        colorBlendAttachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+        colorBlendAttachment.colorBlendOp = VK_BLEND_OP_ADD;
+        colorBlendAttachment.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE;
+        colorBlendAttachment.dstAlphaBlendFactor = VK_BLEND_FACTOR_ZERO;
+        colorBlendAttachment.alphaBlendOp = VK_BLEND_OP_ADD;
 
         VkPipelineColorBlendStateCreateInfo colorBlending{};
         colorBlending.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
