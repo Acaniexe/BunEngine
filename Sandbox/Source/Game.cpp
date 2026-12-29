@@ -110,16 +110,13 @@ protected:
 
     void OnRender() override
     {
-        //Math::Mat4 model = Math::Mat4::RotationY(m_Time) * Math::Mat4::RotationX(m_Time * 0.5f);
         Math::Mat4 model;
         GetRenderer().SetCamera(m_Camera.GetView(), m_Camera.GetProjection());
-        /*GetRenderer().DrawTestCube(model);
-        GetRenderer().DrawLightMarker();*/
+        //GetRenderer().DrawLightMarker();
 
         if (m_Meshes.empty()) GetRenderer().DrawTestCube(model);
         for (auto& m : m_Meshes) GetRenderer().DrawMesh(*m.mesh, model, m.color, m.texture);
         GetRenderer().DrawLightMarker();
-        //GetRenderer().DrawDebugBox(Math::Vec3(0.f, 25.f, 0.f), Math::Vec3(0.02f, 50.f, 0.02f), Math::Vec3(0.2f, 1.0f, 0.2f));
         GetRenderer().DrawGrid();
         //DrawAxisGizmo();
     }

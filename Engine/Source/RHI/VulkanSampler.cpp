@@ -17,7 +17,7 @@ namespace Bun::RHI
         info.maxAnisotropy = 8.0f;
         info.mipmapMode = VK_SAMPLER_MIPMAP_MODE_LINEAR;
         info.minLod = 0.0f;
-        info.maxLod = 0.0f;
+        info.maxLod = VK_LOD_CLAMP_NONE;
         info.borderColor = VK_BORDER_COLOR_INT_OPAQUE_BLACK;
 
         if (vkCreateSampler(m_Context->GetDevice(), &info, nullptr, &m_Sampler) != VK_SUCCESS)

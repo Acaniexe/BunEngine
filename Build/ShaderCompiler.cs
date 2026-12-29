@@ -44,7 +44,7 @@ public static class ShaderCompiler
 
             bool success = CompileShader(glslc, shader, output);
             if (success)
-                BuildUtils.Info($" [OK]  {Path.GetFileName(shader)}");
+                BuildUtils.Info($"  [OK]  {Path.GetFileName(shader)}");
             else
             {
                 BuildUtils.Error($"  [FAIL]  {Path.GetFileName(shader)}");

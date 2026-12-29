@@ -10,7 +10,7 @@ namespace Bun::RHI
         VulkanImage();
         BUN_NON_COPYABLE_MOVEABLE(VulkanImage);
 
-        void Init(VulkanContext&, u32 width, u32 height, VkFormat, VkImageUsageFlags, VkImageAspectFlags);
+        void Init(VulkanContext&, u32 width, u32 height, VkFormat, VkImageUsageFlags, VkImageAspectFlags, u32 mipLevels = 1);
         void Shutdown();
         void TransitionLayout(VkCommandBuffer, VkImageLayout newLayout);
         void UploadPixels(const void* data, VkDeviceSize size);
@@ -32,5 +32,7 @@ namespace Bun::RHI
         void CreateImage(VkImageUsageFlags usage);
         void AllocateMemory();
         void CreateImageView(VkImageAspectFlags aspectFlags);
+        void GenerateMipmaps(VkCommandBuffer cmd);
+        u32 m_MipLevels = 1;
     };
 }
