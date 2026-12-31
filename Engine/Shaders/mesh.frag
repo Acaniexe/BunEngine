@@ -18,6 +18,11 @@ void main()
         return;
     }
 
+    //TEMP LOD VIEWER
+    /*float lod = textureQueryLod(baseTexture, fragUV).x;
+    outColor = vec4(vec3(lod / 8.0), 1.0);
+    return;*/
+
     vec3 n = normalize(fragNormal);
 
     vec3 toLight = camera.lightPos.xyz - fragWorldPos;
